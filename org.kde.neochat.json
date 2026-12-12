@@ -175,8 +175,8 @@
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://download.kde.org/stable/release-service/26.08.3/src/kunifiedpush-26.08.3.tar.xz",
-                    "sha256": "01508999563915689401c2fe4dd608a61bb1f7a37dd095a91befcdb79823e6d1",
+                    "url": "https://download.kde.org/stable/release-service/26.12.0/src/kunifiedpush-26.12.0.tar.xz",
+                    "sha256": "d882e16ee5cf6dadacb089cb503a517c6c3b2975a95c5141bb3a03ba6bdf94e1",
                     "x-checker-data": {
                         "type": "anitya",
                         "project-id": 8763,
@@ -196,8 +196,8 @@
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://download.kde.org/stable/release-service/26.08.3/src/neochat-26.08.3.tar.xz",
-                    "sha256": "0858891f64116ec25883158b94233eb0fa3c7449640340868ecfbf4205555c81",
+                    "url": "https://download.kde.org/stable/release-service/26.12.0/src/neochat-26.12.0.tar.xz",
+                    "sha256": "61fc4dbcb9334dc34629b2cc4b2b17cbef6d321f694d069c6e6d858a505afbe0",
                     "x-checker-data": {
                         "is-main-source": true,
                         "type": "anitya",
