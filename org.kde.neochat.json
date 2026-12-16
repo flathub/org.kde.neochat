@@ -3,8 +3,9 @@
     "runtime": "org.kde.Platform",
     "runtime-version": "6.11",
     "sdk": "org.kde.Sdk",
+    "base": "io.qt.qtwebengine.BaseApp",
+    "base-version": "6.11",
     "command": "neochat",
-    "rename-icon": "org.kde.neochat",
     "finish-args": [
         "--device=dri",
         "--share=ipc",
@@ -34,14 +35,19 @@
         "/share/kdevappwizard",
         "/share/man"
     ],
+    "cleanup-commands": [
+        "/app/cleanup-BaseApp.sh"
+    ],
+    "build-options": {
+        "env": {
+            "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+        }
+    },
     "modules": [
         {
             "name": "olm",
             "buildsystem": "cmake-ninja",
             "builddir": true,
-            "config-opts": [
-                "-DCMAKE_BUILD_TYPE=Release"
-            ],
             "sources": [
                 {
                     "type": "archive",
@@ -68,8 +74,6 @@
                 "mkspecs"
             ],
             "config-opts": [
-                "-DCMAKE_INSTALL_LIBDIR=/app/lib",
-                "-DLIB_INSTALL_DIR=/app/lib",
                 "-DBUILD_TRANSLATIONS=NO",
                 "-DBUILD_WITH_QT6=ON"
             ],
@@ -153,6 +157,7 @@
                 "-DBUILD_TESTING=OFF"
             ],
             "buildsystem": "cmake-ninja",
+            "builddir": true,
             "sources": [
                 {
                     "type": "archive",
@@ -192,6 +197,10 @@
             "name": "kunifiedpush",
             "buildsystem": "cmake-ninja",
             "builddir": true,
+            "config-opts": [
+                "-DBUILD_TESTING=OFF",
+                "-DKUNIFIEDPUSH_CLIENT_ONLY=ON"
+            ],
             "sources": [
                 {
                     "type": "archive",
