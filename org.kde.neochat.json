@@ -1,10 +1,8 @@
 {
     "id": "org.kde.neochat",
     "runtime": "org.kde.Platform",
-    "runtime-version": "6.11",
+    "runtime-version": "6.12",
     "sdk": "org.kde.Sdk",
-    "base": "io.qt.qtwebengine.BaseApp",
-    "base-version": "6.11",
     "command": "neochat",
     "finish-args": [
         "--device=dri",
@@ -34,9 +32,6 @@
         "/share/app-info",
         "/share/kdevappwizard",
         "/share/man"
-    ],
-    "cleanup-commands": [
-        "/app/cleanup-BaseApp.sh"
     ],
     "build-options": {
         "env": {
@@ -70,18 +65,15 @@
             "name": "qtkeychain",
             "buildsystem": "cmake-ninja",
             "builddir": true,
-            "cleanup": [
-                "mkspecs"
-            ],
             "config-opts": [
                 "-DBUILD_TRANSLATIONS=NO",
-                "-DBUILD_WITH_QT6=ON"
+                "-DBUILD_TESTING=OFF"
             ],
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://github.com/frankosterfeld/qtkeychain/archive/0.15.0.tar.gz",
-                    "sha256": "f4254dc8f0933b06d90672d683eab08ef770acd8336e44dfa030ce041dc2ca22",
+                    "url": "https://github.com/frankosterfeld/qtkeychain/archive/0.18.0.tar.gz",
+                    "sha256": "837af59f2b950760a73eff81ccae817f7d3051183b447438dc610bb984a41691",
                     "x-checker-data": {
                         "type": "anitya",
                         "project-id": 381807,
@@ -177,7 +169,7 @@
             "buildsystem": "cmake-ninja",
             "builddir": true,
             "config-opts": [
-                "-DBUILD_WITH_QT6=ON"
+                "-DBUILD_TESTING=OFF"
             ],
             "sources": [
                 {
@@ -220,6 +212,7 @@
             "buildsystem": "cmake-ninja",
             "builddir": true,
             "config-opts": [
+                "-DBUILD_TESTING=OFF",
                 "-DNEOCHAT_FLATPAK=ON"
             ],
             "sources": [
